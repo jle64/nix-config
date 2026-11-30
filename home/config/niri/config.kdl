@@ -16,7 +16,7 @@ output "eDP-1" {
     scale 1.0
 }
 layout {
-    gaps 0
+    gaps 5
     background-color "transparent"
     center-focused-column "never"
     preset-column-widths {
@@ -44,10 +44,10 @@ layout {
         off
     }
     border {
-        width 6
-	active-gradient from="#f00c" to="#0f0c" angle=125 in="oklch longer hue"
-	inactive-gradient from="#aafa" to="#afaa" angle=125 in="oklch longer hue"
-        urgent-gradient from="#f00f" to="#ff0f" angle=125 in="oklch longer hue"
+        width 5
+	active-gradient from="#d50" to="#5d0" angle=125 in="oklch longer hue"
+	inactive-gradient from="#aad" to="#ada" angle=125 in="oklch longer hue"
+        urgent-gradient from="#d00" to="#dd0" angle=125 in="oklch longer hue"
     }
 }
 overview {
@@ -63,7 +63,7 @@ blur {
 window-rule {
     opacity 1.0
     open-floating false
-    geometry-corner-radius 0
+    geometry-corner-radius 5
     clip-to-geometry true
     background-effect {
         blur true
@@ -547,5 +547,5 @@ binds {
         screenshot-window show-pointer=true
     }
 }
-include "./animations.kdl"
 include "./noctalia.kdl"
+include "./animations.kdl"
