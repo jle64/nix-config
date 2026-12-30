@@ -26,17 +26,19 @@
       pkgs = nixpkgs.legacyPackages.${system};
 
       # Helper to define a NixOS host
-      mkHost = hostPath: nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = [
-          home-manager.nixosModules.home-manager
-          hostPath
-        ];
-      };
+      mkHost =
+        hostPath:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [
+            home-manager.nixosModules.home-manager
+            hostPath
+          ];
+        };
     in
     {
-      formatter.${system} = pkgs.alejandra;
+      formatter.${system} = pkgs.nixfmt-tree;
 
       # NixOS systems
       nixosConfigurations = {
@@ -54,8 +56,8 @@
           ];
         };
         "jonathan@sephiroth" = throw ''
-	  Home Manager is handled by NixOS on this machine.
-          Use `nh os switch` or equivalent instead of `nh home switch`.
+          	  Home Manager is handled by NixOS on this machine.
+                    Use `nh os switch` or equivalent instead of `nh home switch`.
         '';
         "jonathan@cloud" = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;

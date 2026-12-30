@@ -4,10 +4,8 @@ Host *
 	ForwardAgent no
 	ForwardX11 no
 	ForwardX11Trusted no
-	StrictHostKeyChecking no
 	Compression yes
 	AddressFamily inet
 	ServerAliveInterval 30
 	ConnectTimeout 3
 	IdentityFile ~/.ssh/id_ed25519
-	HostKeyAlgorithms=+ssh-rsa

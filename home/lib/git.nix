@@ -93,8 +93,8 @@
 
     gpg = {
       format = "ssh";
-      ssh = { 
-          allowedSignersFile = "~/.config/git/allowed_signers";
+      ssh = {
+        allowedSignersFile = "~/.config/git/allowed_signers";
       };
     };
 
@@ -106,7 +106,7 @@
       algorithm = "histogram";
       external = "difft";
     };
-    
+
     "url \"git@github.com:\"" = {
       insteadOf = [
         "github:"
