@@ -1,9 +1,18 @@
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   # Nix settings and garbage collection
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     auto-optimise-store = true;
   };
   nix.gc = {
@@ -33,7 +42,10 @@
   users.users.jonathan = {
     isNormalUser = true;
     uid = 1000;
-    extraGroups = [ "wheel" "networkmanager" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ];
     shell = pkgs.fish;
   };
   users.users.root.shell = pkgs.fish;
@@ -46,13 +58,6 @@
     sudo-shim.enable = true;
     wheelNeedsPassword = false;
   };
-  security.polkit.extraConfig = ''
-    polkit.addRule(function(action, subject) {
-      if (subject.isInGroup("wheel")) {
-        return polkit.Result.YES;
-      }
-    });
-  '';
 
   # Base networking and DNS
   networking.networkmanager.enable = true;
@@ -62,20 +67,38 @@
     allowPing = true;
     allowedTCPPorts = [ 22 ];
     allowedTCPPortRanges = [
-      { from = 1714; to = 1764; }
+      {
+        from = 1714;
+        to = 1764;
+      }
     ];
     allowedUDPPortRanges = [
-      { from = 1714; to = 1764; }
+      {
+        from = 1714;
+        to = 1764;
+      }
     ];
   };
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowUsers = [ "jonathan" ];
+    };
+  };
   services.resolved = {
     enable = true;
     settings.Resolve = {
+      # "#name" is the TLS server name checked for DNS-over-TLS
       DNS = [
-        "1.1.1.1"
-        "9.9.9.9"
+        "1.1.1.1#cloudflare-dns.com"
+        "9.9.9.9#dns.quad9.net"
       ];
+      DNSOverTLS = "opportunistic";
+      DNSSEC = "allow-downgrade";
+      LLMNR = false; # mDNS (Avahi) already covers local name resolution
     };
   };
   services.avahi = {
@@ -83,6 +106,19 @@
     nssmdns4 = true;
     openFirewall = true;
   };
+
+  # Kernel hardening with no impact on gaming
+  boot.kernel.sysctl = {
+    "kernel.kptr_restrict" = 2; # hide kernel addresses, even from root
+    "kernel.unprivileged_bpf_disabled" = 1; # only root may load eBPF programs
+    "net.core.bpf_jit_harden" = 2; # harden the eBPF JIT against spraying
+  };
+
+  # Firmware updates (BIOS, SSD, peripherals) via LVFS
+  services.fwupd.enable = true;
+
+  # Only wheel members may talk to the Nix daemon
+  nix.settings.allowed-users = [ "@wheel" ];
 
   # Nix helper (nh)
   programs.nh = {

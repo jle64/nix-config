@@ -3,20 +3,28 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   links = import ./lib/symlinks.nix { inherit config lib; };
 
   simpleFiles = {
     ".config/noctalia/settings.toml" = "noctalia/settings.toml";
   };
-in {
+in
+{
   home = {
     packages = with pkgs; [
       brightnessctl
       playerctl
       docker-credential-helpers # provides docker-credential-secretservice
     ];
-    file = (links.linkFiles simpleFiles) // (links.linkConfigDirs [ "kitty" "mango" "niri" ]);
+    file =
+      (links.linkFiles simpleFiles)
+      // (links.linkConfigDirs [
+        "kitty"
+        "mango"
+        "niri"
+      ]);
   };
 
   # Podman: store registry credentials in the system keyring (Secret Service)

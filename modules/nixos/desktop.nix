@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   # Virtual terminal (kmscon)
   services.kmscon = {
     enable = true;
@@ -69,12 +70,15 @@
     enable = true;
     binfmt = true;
     package = pkgs.appimage-run.override {
-      extraPkgs = pkgs: [pkgs.libgpg-error];
+      extraPkgs = pkgs: [ pkgs.libgpg-error ];
     };
   };
 
   # Desktop user groups
-  users.users.jonathan.extraGroups = ["video" "audio"];
+  users.users.jonathan.extraGroups = [
+    "video"
+    "audio"
+  ];
 
   # Desktop-specific system packages
   environment.systemPackages = with pkgs; [
@@ -94,7 +98,6 @@
     mpv
     nautilus
     scrcpy
-    sunshine
     tuigreet
     warehouse
     waypipe

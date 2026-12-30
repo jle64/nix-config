@@ -3,7 +3,8 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   links = import ./lib/symlinks.nix { inherit config lib; };
 
   simpleFiles = {
@@ -19,7 +20,8 @@
     ".config/fish/fish_plugins" = "fish/fish_plugins";
     ".config/starship.toml" = "starship.toml";
   };
-in {
+in
+{
   home = {
     packages = with pkgs; [
       age
@@ -82,7 +84,13 @@ in {
       zellij
     ];
 
-    file = (links.linkFiles simpleFiles) // (links.linkConfigDirs [ "bash" "nushell" "zellij" ]);
+    file =
+      (links.linkFiles simpleFiles)
+      // (links.linkConfigDirs [
+        "bash"
+        "nushell"
+        "zellij"
+      ]);
   };
 
   programs = {
